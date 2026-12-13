@@ -1,4 +1,3 @@
-
 # Sales Demand Forecasting
 
 A machine learning application that analyzes historical sales data and predicts future product demand using time-series forecasting techniques.
@@ -49,8 +48,14 @@ The dataset contains historical sales information for different stores and produ
 
 ## Installation
 
+Use Python 3.11 or 3.12. Clone the repository and create a virtual environment (macOS/Linux):
+
 ```bash
-pip install pandas numpy scikit-learn plotly streamlit
+git clone https://github.com/rejan-isufi/sales-demand-forecasting.git
+cd sales-demand-forecasting
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ## Run the Application
@@ -66,6 +71,28 @@ streamlit run app.py
 - Retail analytics
 - Business forecasting
 - Supply chain optimization
+
+## Input and evaluation
+
+Run with synthetic daily sales or upload a CSV containing `date` and `sales`, optionally with `store` and `item`. Select one series and provide at least 100 consecutive daily records; missing days must be resolved before training. The final 30 days are held out chronologically. Recursive predictions use prior predictions rather than future actual sales, and results are compared with a weekly seasonal baseline. No real-data accuracy or business outcome is claimed.
+
+## Repository structure
+
+| File | Purpose |
+| --- | --- |
+| `app.py` | Main application |
+| `requirements.txt` | Python dependencies |
+| `.gitignore` | Excludes local environments, data and secrets |
+| `tests/test_smoke.py` | Basic automated smoke tests |
+| `.github/workflows/tests.yml` | GitHub Actions test workflow |
+
+## Testing
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The [Actions tab](https://github.com/rejan-isufi/sales-demand-forecasting/actions) shows automated test runs. Smoke tests check basic behavior, not production readiness.
 
 ## Future Improvements
 
